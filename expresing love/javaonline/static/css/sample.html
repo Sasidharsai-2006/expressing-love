@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java API Info</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #333;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+    }
+    .content {
+      margin: 20px;
+    }
+    .api-item {
+      background-color: #fff;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .api-item h3 {
+      color: #333;
+    }
+    .api-item p {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Java API Information</h1>
+  </header>
+
+  <div class="content">
+    <div id="api-list">
+      <!-- Java API data will be dynamically inserted here -->
+    </div>
+  </div>
+
+  <script>
+    // Example Java API data (this can be fetched from an external API or database)
+    const javaApiData = [
+      {
+        name: "String",
+        description: "Represents a sequence of characters."
+      },
+      {
+        name: "ArrayList",
+        description: "Resizable array implementation of the List interface."
+      },
+      {
+        name: "HashMap",
+        description: "A map based on a hash table, stores key-value pairs."
+      }
+      // Add more data as needed
+    ];
+
+    // Function to generate API items and display them in the content section
+    function displayApiData() {
+      const apiListElement = document.getElementById("api-list");
+      javaApiData.forEach(api => {
+        const apiItem = document.createElement("div");
+        apiItem.classList.add("api-item");
+        
+        const apiName = document.createElement("h3");
+        apiName.textContent = api.name;
+        
+        const apiDescription = document.createElement("p");
+        apiDescription.textContent = api.description;
+        
+        apiItem.appendChild(apiName);
+        apiItem.appendChild(apiDescription);
+        
+        apiListElement.appendChild(apiItem);
+      });
+    }
+
+    // Call the function to display the data when the page loads
+    window.onload = displayApiData;
+  </script>
+</body>
+</html>
